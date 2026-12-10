@@ -1,0 +1,18 @@
+cc = gcc
+cflags = -Iinclude -Wall -Wextra -std=c11 -g -D__USE_MINGW_ANSI_STDIO=1
+
+rule cc
+  command = $cc $cflags -MMD -MF $out.d -c $in -o $out
+  depfile = $out.d
+  deps = gcc
+  description = CC $out
+
+rule link
+  command = $cc $in -o $out
+  description = LINK $out
+
+build build/main.o: cc src/main.c
+build bin/prog.exe: link build/main.o
+
+default bin/prog.exe
+

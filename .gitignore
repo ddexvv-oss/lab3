@@ -1,0 +1,4 @@
+build/
+bin/
+.ninja_log
+.ninja_deps
