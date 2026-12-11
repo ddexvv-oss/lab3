@@ -1,1 +1,12 @@
 #pragma once
+
+#define TITLE_LEN 127
+#define TITLE_SIZE (TITLE_LEN + 1)
+#define SURNAME_LEN 63
+#define SURNAME_SIZE (SURNAME_LEN + 1)
+#define INITIALS_LEN 7
+#define INITIALS_SIZE (INITIALS_LEN + 1)
+#define JOURNAL_LEN 95
+#define JOURNAL_SIZE (JOURNAL_LEN + 1)
+#define YEAR_MIN 1000
+#define YEAR_MAX 9999

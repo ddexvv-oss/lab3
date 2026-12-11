@@ -11,8 +11,23 @@ rule link
   command = $cc $in -o $out
   description = LINK $out
 
+rule run
+  command = $in
+  description = RUN $in
+  pool = console
+
+build build/publication.o: cc src/publication.c
 build build/main.o: cc src/main.c
+
 build bin/prog.exe: link build/main.o
 
+build build/tests/test_publication.o: cc tests/test_publication.c
+build build/tests/test_main.o: cc tests/test_main.c
+
+build bin/run_tests.exe: link build/tests/test_main.o build/tests/test_publication.o build/publication.o
+
+build test: run bin/run_tests.exe
+
 default bin/prog.exe
+
 
