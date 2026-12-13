@@ -1,9 +1,8 @@
 #pragma once
-
 #include <stdbool.h>
 #include "constants.h"
 
-typedef struct Publication {
+typedef struct Publication{
     char title[TITLE_SIZE];
     char author_surname[SURNAME_SIZE];
     char author_initials[INITIALS_SIZE];

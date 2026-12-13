@@ -1,7 +1,8 @@
 #pragma once
-
 #include <stdio.h>
 
-#define CHECK(condition) if (!(condition)) { fprintf(stderr, "  FAIL %s:%d: %s\n", __FILE__, __LINE__, #condition); return 1; }
+#define CHECK(condition) if(!(condition)){ fprintf(stderr, "  fail %s:%d: %s\n", __FILE__, __LINE__, #condition); return 1; }
+#define COUNT_OF(array) (sizeof(array)/sizeof((array)[0]))
 
 int test_publication_run(void);
+int test_vector_run(void);

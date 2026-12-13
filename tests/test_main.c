@@ -1,24 +1,21 @@
 #include <stdio.h>
 #include "test.h"
 
-static int run_suite(char *name, int (*suite)(void))
-{
-    int failed = suite();
-
-    printf("%-12s %s\n", name, failed == 0 ? "OK" : "FAILED");
-    return failed;
+static int run_suite(char *name, int (*suite)(void)){
+    int res;
+    res = suite();
+    printf("%-12s %s\n", name, res==0 ? "OK" : "FAILED");
+    return res;
 }
 
-int main(void)
-{
-    int failed = 0;
-
-    failed += run_suite("publication",test_publication_run);
-
-    if (failed != 0) {
-        fprintf(stderr, "%d test(s) failed\n", failed);
+int main(void){
+    int cnt = 0;
+    cnt += run_suite("publication", test_publication_run);
+    cnt += run_suite("vector", test_vector_run);
+    if(cnt){
+        fprintf(stderr, "%d tests failed\n", cnt);
         return 1;
     }
-    printf("All tests passed\n");
+    printf("all tests passed\n");
     return 0;
 }
