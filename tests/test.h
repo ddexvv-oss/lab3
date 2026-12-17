@@ -3,6 +3,8 @@
 
 #define CHECK(condition) if(!(condition)){ fprintf(stderr, "  fail %s:%d: %s\n", __FILE__, __LINE__, #condition); return 1; }
 #define COUNT_OF(array) (sizeof(array)/sizeof((array)[0]))
+#define TEST_SEED 42
 
 int test_publication_run(void);
 int test_vector_run(void);
+int test_generator_run(void);
