@@ -56,21 +56,13 @@ void generator_fill(publication_t *p){
     p->citations = random_range(GEN_CITATIONS_MIN, GEN_CITATIONS_MAX);
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+int generatot_generate(vector_t *v, size_t count){
+    publication_t p;
+    size_t i;
+    for(i=0; i< count; i++){
+        generator_fill(&p);
+        if(vector_push_back(v, &p));
+            return 1;
+    }
+    return 0;
+}
