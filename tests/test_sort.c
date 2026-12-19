@@ -31,8 +31,31 @@ static int test_comb(void){
     return 0;
 }
 
+static int test_merge(void){
+    vector_t *v;
+    size_t i;
+    publication_t *cur, *next;
+    CHECK(!vector_create(&v));
+    CHECK(!sort_merge(v, publication_cmp_year, false));
+    srand(TEST_SEED);
+    CHECK(!generator_generate(v, SORT_COUNT));
+    CHECK(!sort_merge(v, publication_cmp_year, true));
+    CHECK(is_sorted(v, publication_cmp_year, true));
+    sort_comb(v, publication_cmp_title, false);
+    CHECK(!sort_merge(v, publication_cmp_year, false));
+    for(i=0;i+1<vector_size(v);i++){
+        cur = vector_get(v, i);
+        next = vector_get(v, i+1);
+        if(cur->year==next->year)
+            CHECK(publication_cmp_title(cur, next)<=0);
+    }
+    vector_destroy(v);
+    return 0;
+}
+
 int test_sort_run(void){
     int cnt = 0;
     cnt += test_comb();
+    cnt += test_merge();
     return cnt;
 }
