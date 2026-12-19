@@ -37,10 +37,26 @@ static int test_fill(void){
     return 0;
 }
 
+static int test_generate(void){
+    vector_t *v;
+    size_t i;
+    CHECK(!vector_create(&v));
+    srand(TEST_SEED);
+    CHECK(!generator_generate(v, GENERATED_COUNT));
+    CHECK(vector_size(v)==GENERATED_COUNT);
+    for(i=0;i<vector_size(v);i++)
+        CHECK(is_valid(vector_get(v, i)));
+    CHECK(!generator_generate(v, 0));
+    CHECK(vector_size(v)==GENERATED_COUNT);
+    vector_destroy(v);
+    return 0;
+}
+
 
 int test_generator_run(void){
     int cnt=0;
     cnt += test_fill();
+    cnt += test_generate();
     return cnt;
 }
 
