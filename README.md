@@ -4,5 +4,5 @@
 
 ## Сборка
 
-   ninja           собрать программу bin/prog.exe
-   ninja test      собрать и запустить тесты
+    ninja           собрать программу bin/prog.exe
+    ninja test      собрать и запустить тесты
