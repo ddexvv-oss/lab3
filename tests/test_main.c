@@ -12,7 +12,8 @@ int main(void){
     int cnt = 0;
     cnt += run_suite("publication", test_publication_run);
     cnt += run_suite("vector", test_vector_run);
-        cnt += run_suite("generator", test_generator_run);
+    cnt += run_suite("generator", test_generator_run);
+    cnt += run_suite("sort", test_sort_run);
     if(cnt){
         fprintf(stderr, "%d tests failed\n", cnt);
         return 1;

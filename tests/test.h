@@ -8,3 +8,4 @@
 int test_publication_run(void);
 int test_vector_run(void);
 int test_generator_run(void);
+int test_sort_run(void);
