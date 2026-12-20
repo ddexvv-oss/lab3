@@ -8,7 +8,7 @@ rule cc
   description = CC $out
 
 rule link
-  command = $cc $in -o $out
+  command = $cc $in -o $out $libs
   description = LINK $out
 
 rule run
@@ -24,8 +24,13 @@ build build/csv.o: cc src/csv.c
 build build/table.o: cc src/table.c
 build build/args.o: cc src/args.c
 build build/main.o: cc src/main.c
+build build/bench.o: cc bench/bench.c
 
 build bin/prog.exe: link build/main.o build/args.o build/table.o build/csv.o build/sort.o build/generator.o build/vector.o build/publication.o
+
+
+build bin/bench.exe: link build/bench.o build/sort.o build/generator.o build/vector.o build/publication.o
+  libs = -lm
 
 build build/tests/test_publication.o: cc tests/test_publication.c
 build build/tests/test_vector.o: cc tests/test_vector.c
@@ -40,4 +45,4 @@ build bin/run_tests.exe: link build/tests/test_main.o build/tests/test_publicati
 
 build test: run bin/run_tests.exe
 
-default bin/prog.exe
+default bin/prog.exe bin/bench.exe

@@ -55,3 +55,14 @@
 #define DECIMAL_BASE 10
 
 #define PATH_SIZE 260
+
+
+#define BENCH_MIN_N 5000
+#define BENCH_STEP 5000
+#define BENCH_SIZES 30
+#define BENCH_REPEATS 5
+#define BENCH_DEGREES (BENCH_REPEATS - 1)
+#define BENCH_SEED 1
+#define BENCH_FILE "results.csv"
+#define US_PER_SEC 1000000.0
+#define NS_PER_SEC 1000000000.0
