@@ -21,6 +21,7 @@ build build/vector.o: cc src/vector.c
 build build/generator.o: cc src/generator.c
 build build/sort.o: cc src/sort.c
 build build/csv.o: cc src/csv.c
+build build/table.o: cc src/table.c
 build build/main.o: cc src/main.c
 
 build bin/prog.exe: link build/main.o
@@ -30,9 +31,10 @@ build build/tests/test_vector.o: cc tests/test_vector.c
 build build/tests/test_generator.o: cc tests/test_generator.c
 build build/tests/test_sort.o: cc tests/test_sort.c
 build build/tests/test_csv.o: cc tests/test_csv.c
+build build/tests/test_table.o: cc tests/test_table.c
 build build/tests/test_main.o: cc tests/test_main.c
 
-build bin/run_tests.exe: link build/tests/test_main.o build/tests/test_publication.o build/tests/test_vector.o build/tests/test_generator.o build/tests/test_sort.o build/tests/test_csv.o build/csv.o build/sort.o build/generator.o build/vector.o build/publication.o
+build bin/run_tests.exe: link build/tests/test_main.o build/tests/test_publication.o build/tests/test_vector.o build/tests/test_generator.o build/tests/test_sort.o build/tests/test_csv.o build/tests/test_table.o build/table.o build/csv.o build/sort.o build/generator.o build/vector.o build/publication.o
 
 build test: run bin/run_tests.exe
 

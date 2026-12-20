@@ -15,6 +15,7 @@ int main(void){
     cnt += run_suite("generator", test_generator_run);
     cnt += run_suite("sort", test_sort_run);
     cnt += run_suite("csv", test_csv_run);
+    cnt += run_suite("table", test_table_run);
     if(cnt){
         fprintf(stderr, "%d tests failed\n", cnt);
         return 1;
