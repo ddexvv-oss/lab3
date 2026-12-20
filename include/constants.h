@@ -29,3 +29,12 @@
 
 #define MERGE_PARTS 2
 
+
+#define RINC_YES "YES"
+#define RINC_NO "NO"
+#define RINC_TEXT_LEN 3
+#define RINC_TEXT_SIZE (RINC_TEXT_LEN + 1)
+#define VOLUME_MIN 1
+#define PAGES_MIN 1
+#define CITATIONS_MIN 0
+#define CSV_FIELDS 9
