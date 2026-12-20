@@ -25,7 +25,7 @@ build build/table.o: cc src/table.c
 build build/args.o: cc src/args.c
 build build/main.o: cc src/main.c
 
-build bin/prog.exe: link build/main.o
+build bin/prog.exe: link build/main.o build/args.o build/table.o build/csv.o build/sort.o build/generator.o build/vector.o build/publication.o
 
 build build/tests/test_publication.o: cc tests/test_publication.c
 build build/tests/test_vector.o: cc tests/test_vector.c
