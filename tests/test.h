@@ -12,3 +12,4 @@ int test_generator_run(void);
 int test_sort_run(void);
 int test_csv_run(void);
 int test_table_run(void);
+int test_args_run(void);
