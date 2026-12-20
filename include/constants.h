@@ -38,3 +38,5 @@
 #define PAGES_MIN 1
 #define CITATIONS_MIN 0
 #define CSV_FIELDS 9
+
+#define CSV_LINE_SIZE 512

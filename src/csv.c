@@ -29,3 +29,33 @@ int csv_parse_line(char *line, publication_t *p){
         return 1;
     return 0;
 }
+
+void csv_write_line(FILE *f, publication_t *p){
+    fprintf(f, "%s,%s,%s,%s,%d,%d,%s,%d,%d\n", p->title, p->author_surname, p->author_initials, p->journal,
+            p->year, p->volume, p->in_rinc ? RINC_YES : RINC_NO, p->pages, p->citations);
+}
+
+int csv_read(FILE *f, vector_t *v, size_t *line_num){
+    char line[CSV_LINE_SIZE];
+    publication_t p;
+    *line_num = 0;
+    while(fgets(line, sizeof(line), f)){
+        (*line_num)++;
+        if(!strchr(line, '\n')&&!feof(f))
+            return 1;
+        if(line[0]=='\n')
+            continue;
+        if(csv_parse_line(line, &p)||vector_push_back(v, &p))
+            return 1;
+    }
+    return 0;
+}
+
+int csv_write(FILE *f, vector_t *v){
+    size_t i;
+    for(i=0;i<vector_size(v);i++)
+        csv_write_line(f, vector_get(v, i));
+    if(ferror(f))
+        return 1;
+    return 0;
+}
