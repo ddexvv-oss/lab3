@@ -2,7 +2,11 @@
 #include "publication.h"
 
 static int compare_int(int first, int second){
-    return (first>second) - (first<second);
+    if(first<second)
+        return -1;
+    if(first>second)
+        return 1;
+    return 0;
 }
 
 int publication_cmp_year(publication_t *first, publication_t *second){
