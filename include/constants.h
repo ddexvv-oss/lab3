@@ -64,5 +64,7 @@
 #define BENCH_DEGREES (BENCH_REPEATS - 1)
 #define BENCH_SEED 1
 #define BENCH_FILE "results.csv"
+#define BENCH_STUDENT 2.776
+#define BENCH_HALF_TICK 0.5
 #define US_PER_SEC 1000000.0
 #define NS_PER_SEC 1000000000.0

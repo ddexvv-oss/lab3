@@ -39,7 +39,7 @@ static int series(int n, bool comb, double *mean, double *err){
     *mean = sum / BENCH_REPEATS;
     for(i=0;i<BENCH_REPEATS;i++)
         sq += (t[i] - *mean) * (t[i] - *mean);
-    *err = sqrt(sq / BENCH_DEGREES);
+    *err = BENCH_STUDENT * sqrt(sq / BENCH_DEGREES) / sqrt(BENCH_REPEATS);
     return 0;
 }
 
@@ -67,9 +67,10 @@ static double max_error(double *x, double *t, double c){
 int main(void){
     static int n[BENCH_SIZES];
     static double x[BENCH_SIZES], comb[BENCH_SIZES], comb_err[BENCH_SIZES], merge[BENCH_SIZES], merge_err[BENCH_SIZES];
-    double comb_c, merge_c;
+    double comb_c, merge_c, instr;
     FILE *f;
     int i;
+    instr = BENCH_HALF_TICK / CLOCKS_PER_SEC;
     for(i=0;i<BENCH_SIZES;i++){
         n[i] = BENCH_MIN_N + i * BENCH_STEP;
         x[i] = n[i] * log2(n[i]);
@@ -86,11 +87,11 @@ int main(void){
         fprintf(stderr, "cannot open %s\n", BENCH_FILE);
         return 1;
     }
-    fprintf(f, "sep=;\nN;comb_us;comb_err_us;comb_fit_us;merge_us;merge_err_us;merge_fit_us\n");
+    fprintf(f, "sep=;\nN;instr_us;comb_us;comb_rand_us;comb_err_us;comb_fit_us;merge_us;merge_rand_us;merge_err_us;merge_fit_us\n");
     for(i=0;i<BENCH_SIZES;i++)
-        fprintf(f, "%d;%.0f;%.0f;%.0f;%.0f;%.0f;%.0f\n", n[i],
-                comb[i] * US_PER_SEC, comb_err[i] * US_PER_SEC, comb_c * x[i] * US_PER_SEC,
-                merge[i] * US_PER_SEC, merge_err[i] * US_PER_SEC, merge_c * x[i] * US_PER_SEC);
+        fprintf(f, "%d;%.0f;%.0f;%.0f;%.0f;%.0f;%.0f;%.0f;%.0f;%.0f\n", n[i], instr * US_PER_SEC,
+                comb[i] * US_PER_SEC, comb_err[i] * US_PER_SEC, hypot(comb_err[i], instr) * US_PER_SEC, comb_c * x[i] * US_PER_SEC,
+                merge[i] * US_PER_SEC, merge_err[i] * US_PER_SEC, hypot(merge_err[i], instr) * US_PER_SEC, merge_c * x[i] * US_PER_SEC);
     fclose(f);
     printf("comb:  t = %.2f ns * N*log2(N), max error %.1f%%\n", comb_c * NS_PER_SEC, max_error(x, comb, comb_c));
     printf("merge: t = %.2f ns * N*log2(N), max error %.1f%%\n", merge_c * NS_PER_SEC, max_error(x, merge, merge_c));
