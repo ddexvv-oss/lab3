@@ -65,8 +65,8 @@ static double max_error(double *x, double *t, double c){
 }
 
 int main(void){
-    int n[BENCH_SIZES];
-    double x[BENCH_SIZES], comb[BENCH_SIZES], comb_err[BENCH_SIZES], merge[BENCH_SIZES], merge_err[BENCH_SIZES];
+    static int n[BENCH_SIZES];
+    static double x[BENCH_SIZES], comb[BENCH_SIZES], comb_err[BENCH_SIZES], merge[BENCH_SIZES], merge_err[BENCH_SIZES];
     double comb_c, merge_c;
     FILE *f;
     int i;
