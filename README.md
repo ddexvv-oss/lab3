@@ -20,16 +20,16 @@
 ## Сортировка
 
 По умолчанию сортировка идёт по году. Чтобы сортировать, например, по авторам,
-в `src/main.c` в двух строках функции `run` заменить `publication_cmp_year`
-на `publication_cmp_author` и пересобрать:
+в 'src/main.c' в двух строках функции 'run' заменить 'publication_cmp_year'
+на 'publication_cmp_author' и пересобрать:
 
     ninja
     .\bin\prog.exe -g 10 -o data.csv
     .\bin\prog.exe -s -i data.csv -o sorted.csv
     .\bin\prog.exe -P -i sorted.csv
 
-Так же можно сортировать по названию (`publication_cmp_title`)
-или по цитированиям (`publication_cmp_citations`).
+Так же можно сортировать по названию ('publication_cmp_title')
+или по цитированиям ('publication_cmp_citations').
 
 ## Структура
 
