@@ -35,7 +35,7 @@ void csv_write_line(FILE *f, publication_t *p){
             p->year, p->volume, p->in_rinc ? RINC_YES : RINC_NO, p->pages, p->citations);
 }
 
-int csv_read(FILE *f, vector_t *v, size_t *line_num){
+int csv_read(FILE *f, vector_t *v, int *line_num){
     char line[CSV_LINE_SIZE];
     publication_t p;
     *line_num = 0;
@@ -52,7 +52,7 @@ int csv_read(FILE *f, vector_t *v, size_t *line_num){
 }
 
 int csv_write(FILE *f, vector_t *v){
-    size_t i;
+    int i;
     for(i=0;i<vector_size(v);i++)
         csv_write_line(f, vector_get(v, i));
     if(ferror(f))

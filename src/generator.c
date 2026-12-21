@@ -35,7 +35,7 @@ static int random_range(int min, int max){
     return min + rand() % (max - min + 1);
 }
 
-static char *random_item(char **bank, size_t n){
+static char *random_item(char **bank, int n){
     return bank[rand() % n];
 }
 
@@ -56,9 +56,9 @@ void generator_fill(publication_t *p){
     p->citations = random_range(GEN_CITATIONS_MIN, GEN_CITATIONS_MAX);
 }
 
-int generator_generate(vector_t *v, size_t count){
+int generator_generate(vector_t *v, int count){
     publication_t p;
-    size_t i;
+    int i;
     for(i=0; i< count; i++){
         generator_fill(&p);
         if(vector_push_back(v, &p))

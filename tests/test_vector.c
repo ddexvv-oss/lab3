@@ -10,10 +10,10 @@ static publication_t make_item(int year){
     return p;
 }
 
-static vector_t *make_vector(int *years, size_t count){
+static vector_t *make_vector(int *years, int count){
     vector_t *v;
     publication_t p;
-    size_t i;
+    int i;
     if(vector_create(&v))
         return NULL;
     for(i=0;i<count;i++){
@@ -26,8 +26,8 @@ static vector_t *make_vector(int *years, size_t count){
     return v;
 }
 
-static bool has_years(vector_t *v, int *years, size_t count){
-    size_t i;
+static bool has_years(vector_t *v, int *years, int count){
+    int i;
     if(vector_size(v)!=count)
         return false;
     for(i=0;i<count;i++)
@@ -54,6 +54,7 @@ static int test_push_back_get(void){
     CHECK(v);
     CHECK(has_years(v, years, COUNT_OF(years)));
     CHECK(!vector_get(v, 3));
+    CHECK(!vector_get(v, -1));
     vector_destroy(v);
     return 0;
 }
@@ -179,7 +180,7 @@ static int test_array_conversion(void){
     int years[] = {2001, 2002, 2003};
     vector_t *v;
     publication_t *p;
-    size_t cnt;
+    int cnt;
     CHECK(!vector_create(&v));
     CHECK(!vector_from_array(v, arr, COUNT_OF(arr)));
     CHECK(has_years(v, years, COUNT_OF(years)));

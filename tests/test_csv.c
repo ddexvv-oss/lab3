@@ -8,7 +8,7 @@
 
 static int test_parse_line(void){
     publication_t p;
-    size_t i;
+    int i;
     char *bad[] = {
         "",
         "Fusion,Ivanov,I.I.,Atomic Energy,2020,5,YES,10",
@@ -21,7 +21,7 @@ static int test_parse_line(void){
     CHECK(!strcmp(p.title, "Fusion")&&!strcmp(p.author_surname, "Ivanov"));
     CHECK(!strcmp(p.author_initials, "I.I.")&&!strcmp(p.journal, "Atomic Energy"));
     CHECK(p.year==2020&&p.volume==5&&p.in_rinc&&p.pages==10&&p.citations==3);
-    for(i=0;i<COUNT_OF(bad);i++)
+    for(i=0;i<(int)COUNT_OF(bad);i++)
         CHECK(csv_parse_line(bad[i], &p));
     return 0;
 }
@@ -54,7 +54,7 @@ static bool is_same(publication_t *first, publication_t *second){
 static int test_read_write(void){
     vector_t *src, *dst;
     FILE *f;
-    size_t line_num, i;
+    int line_num, i;
     CHECK(!vector_create(&src));
     CHECK(!vector_create(&dst));
     srand(TEST_SEED);

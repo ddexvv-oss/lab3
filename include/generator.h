@@ -3,5 +3,5 @@
 #include <stddef.h>
 #include "vector.h"
 
-int generator_generate(vector_t *v, size_t count);
+int generator_generate(vector_t *v, int count);
 void generator_fill(publication_t *p);

@@ -39,7 +39,7 @@ static int test_fill(void){
 
 static int test_generate(void){
     vector_t *v;
-    size_t i;
+    int i;
     CHECK(!vector_create(&v));
     srand(TEST_SEED);
     CHECK(!generator_generate(v, GENERATED_COUNT));

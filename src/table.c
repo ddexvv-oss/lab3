@@ -8,7 +8,7 @@ static void print_border(FILE *f){
 }
 
 void table_print(FILE *f, vector_t *v){
-    size_t i;
+    int i;
     publication_t *p;
     print_border(f);
     fprintf(f, "|%-*s|%-*s|%-*s|%-*s|%*s|%*s|%-*s|%*s|%*s|\n",

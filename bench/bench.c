@@ -5,7 +5,7 @@
 #include "generator.h"
 #include "sort.h"
 
-static int measure(size_t n, bool comb, int seed, double *sec){
+static int measure(int n, bool comb, int seed, double *sec){
     vector_t *v;
     clock_t start;
     if(vector_create(&v))
@@ -27,7 +27,7 @@ static int measure(size_t n, bool comb, int seed, double *sec){
     return 0;
 }
 
-static int series(size_t n, bool comb, double *mean, double *err){
+static int series(int n, bool comb, double *mean, double *err){
     double t[BENCH_REPEATS];
     double sum = 0, sq = 0;
     int i;
@@ -65,7 +65,7 @@ static double max_error(double *x, double *t, double c){
 }
 
 int main(void){
-    size_t n[BENCH_SIZES];
+    int n[BENCH_SIZES];
     double x[BENCH_SIZES], comb[BENCH_SIZES], comb_err[BENCH_SIZES], merge[BENCH_SIZES], merge_err[BENCH_SIZES];
     double comb_c, merge_c;
     FILE *f;
@@ -73,7 +73,7 @@ int main(void){
     for(i=0;i<BENCH_SIZES;i++){
         n[i] = BENCH_MIN_N + i * BENCH_STEP;
         x[i] = n[i] * log2(n[i]);
-        printf("N = %zu\n", n[i]);
+        printf("N = %d\n", n[i]);
         if(series(n[i], true, &comb[i], &comb_err[i])||series(n[i], false, &merge[i], &merge_err[i])){
             fprintf(stderr, "out of memory\n");
             return 1;
@@ -88,7 +88,7 @@ int main(void){
     }
     fprintf(f, "sep=;\nN;comb_us;comb_err_us;comb_fit_us;merge_us;merge_err_us;merge_fit_us\n");
     for(i=0;i<BENCH_SIZES;i++)
-        fprintf(f, "%zu;%.0f;%.0f;%.0f;%.0f;%.0f;%.0f\n", n[i],
+        fprintf(f, "%d;%.0f;%.0f;%.0f;%.0f;%.0f;%.0f\n", n[i],
                 comb[i] * US_PER_SEC, comb_err[i] * US_PER_SEC, comb_c * x[i] * US_PER_SEC,
                 merge[i] * US_PER_SEC, merge_err[i] * US_PER_SEC, merge_c * x[i] * US_PER_SEC);
     fclose(f);

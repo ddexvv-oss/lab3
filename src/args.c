@@ -1,16 +1,16 @@
-#include <stdint.h>
+#include <limits.h>
 #include <string.h>
 #include "args.h"
 #include "constants.h"
 
-static int parse_count(char *s, size_t *out){
-    size_t n = 0;
+static int parse_count(char *s, int *out){
+    int n = 0;
     if(!*s)
         return 1;
     for(;*s;s++){
         if(*s<'0'||*s>'9')
             return 1;
-        if(n>(SIZE_MAX - (*s - '0')) / DECIMAL_BASE)
+        if(n>(INT_MAX - (*s - '0')) / DECIMAL_BASE)
             return 1;
         n = n * DECIMAL_BASE + (*s - '0');
     }

@@ -9,7 +9,7 @@ static int compare(comparator_t cmp, bool desc, publication_t *first, publicatio
 }
 
 void sort_comb(vector_t *v, comparator_t cmp, bool desc){
-    size_t n, gap, i;
+    int n, gap, i;
     bool swapped = true;
     n = vector_size(v);
     gap = n;
@@ -29,8 +29,8 @@ void sort_comb(vector_t *v, comparator_t cmp, bool desc){
     }
 }
 
-static void merge(vector_t *v, publication_t *buf, size_t left, size_t mid, size_t right, comparator_t cmp, bool desc){
-    size_t i = left, j = mid, k = 0;
+static void merge(vector_t *v, publication_t *buf, int left, int mid, int right, comparator_t cmp, bool desc){
+    int i = left, j = mid, k = 0;
     while(i<mid&&j<right){
         if(compare(cmp, desc, vector_get(v, j), vector_get(v, i))<0)
             buf[k++] = *vector_get(v, j++);
@@ -45,8 +45,8 @@ static void merge(vector_t *v, publication_t *buf, size_t left, size_t mid, size
         *vector_get(v, left+i) = buf[i];
 }
 
-static void merge_range(vector_t *v, publication_t *buf, size_t left, size_t right, comparator_t cmp, bool desc){
-    size_t mid;
+static void merge_range(vector_t *v, publication_t *buf, int left, int right, comparator_t cmp, bool desc){
+    int mid;
     if(right - left < MERGE_PARTS)
         return;
     mid = left + (right - left) / MERGE_PARTS;
@@ -57,7 +57,7 @@ static void merge_range(vector_t *v, publication_t *buf, size_t left, size_t rig
 
 int sort_merge(vector_t *v, comparator_t cmp, bool desc){
     publication_t *buf;
-    size_t n;
+    int n;
     n = vector_size(v);
     if(n<MERGE_PARTS)
         return 0;

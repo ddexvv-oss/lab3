@@ -1,26 +1,26 @@
-#include <stdint.h>
+#include <limits.h>
 #include <stdlib.h>
 #include <string.h>
 #include "vector.h"
 
 struct Vector{
     publication_t *data;
-    size_t size;
-    size_t capacity;
+    int size;
+    int capacity;
 };
 
-static int vector_reserve(vector_t *v, size_t needed){
-    size_t cap;
+static int vector_reserve(vector_t *v, int needed){
+    int cap;
     publication_t *tmp;
     cap = v->capacity;
     if(needed<=cap)
         return 0;
     while(cap<needed){
-        if(cap>SIZE_MAX/VECTOR_GROWTH_FACTOR)
+        if(cap>INT_MAX/VECTOR_GROWTH_FACTOR)
             return 1;
         cap = cap * VECTOR_GROWTH_FACTOR;
     }
-    if(cap>SIZE_MAX/sizeof(publication_t))
+    if(cap>INT_MAX/(int)sizeof(publication_t))
         return 1;
     tmp = realloc(v->data, cap * sizeof(publication_t));
     if(!tmp)
@@ -53,12 +53,12 @@ void vector_destroy(vector_t *v){
     free(v);
 }
 
-size_t vector_size(vector_t *v){
+int vector_size(vector_t *v){
     return v->size;
 }
 
-publication_t *vector_get(vector_t *v, size_t index){
-    if(index>=v->size)
+publication_t *vector_get(vector_t *v, int index){
+    if(index>=v->size || index<0)
         return NULL;
     return &v->data[index];
 }
@@ -83,9 +83,9 @@ publication_t *vector_prev(vector_t *v, publication_t *it){
     return it - 1;
 }
 
-int vector_insert(vector_t *v, size_t index, publication_t *item){
+int vector_insert(vector_t *v, int index, publication_t *item){
     publication_t tmp;
-    if(index>v->size||v->size==SIZE_MAX)
+    if(index>v->size||v->size==INT_MAX||index<0)
         return 1;
     tmp = *item;
     if(vector_reserve(v, v->size + 1))
@@ -104,8 +104,8 @@ int vector_push_back(vector_t *v, publication_t *item){
     return vector_insert(v, v->size, item);
 }
 
-int vector_erase(vector_t *v, size_t index, publication_t *out){
-    if(index>=v->size)
+int vector_erase(vector_t *v, int index, publication_t *out){
+    if(index>=v->size||index<0)
         return 1;
     if(out)
         *out = v->data[index];
@@ -124,9 +124,9 @@ int vector_pop_back(vector_t *v, publication_t *out){
     return vector_erase(v, v->size - 1, out);
 }
 
-int vector_swap(vector_t *v, size_t i, size_t j){
+int vector_swap(vector_t *v, int i, int j){
     publication_t tmp;
-    if(i>=v->size||j>=v->size)
+    if(i>=v->size||j>=v->size||i<0||j<0)
         return 1;
     tmp = v->data[i];
     v->data[i] = v->data[j];
@@ -134,7 +134,9 @@ int vector_swap(vector_t *v, size_t i, size_t j){
     return 0;
 }
 
-int vector_from_array(vector_t *v, publication_t *array, size_t count){
+int vector_from_array(vector_t *v, publication_t *array, int count){
+    if(count<0)
+        return 1;
     if(vector_reserve(v, count))
         return 1;
     if(count>0)
@@ -143,7 +145,7 @@ int vector_from_array(vector_t *v, publication_t *array, size_t count){
     return 0;
 }
 
-int vector_to_array(vector_t *v, publication_t **out_array, size_t *out_count){
+int vector_to_array(vector_t *v, publication_t **out_array, int *out_count){
     publication_t *p;
     *out_array = NULL;
     *out_count = v->size;

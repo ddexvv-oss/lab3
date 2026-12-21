@@ -12,7 +12,7 @@
 
 static int read_input(char *path, vector_t *v){
     FILE *f = stdin;
-    size_t line_num;
+    int line_num;
     int res;
     if(path){
         f = fopen(path, "r");
@@ -25,7 +25,7 @@ static int read_input(char *path, vector_t *v){
     if(path)
         fclose(f);
     if(res){
-        fprintf(stderr, "bad line %zu\n", line_num);
+        fprintf(stderr, "bad line %d\n", line_num);
         return 1;
     }
     return 0;

@@ -11,7 +11,7 @@ static int test_print(void){
     vector_t *v;
     FILE *f;
     char line[CSV_LINE_SIZE];
-    size_t cnt = 0;
+    int cnt = 0;
     CHECK(!vector_create(&v));
     srand(TEST_SEED);
     CHECK(!generator_generate(v, TABLE_TEST_COUNT));

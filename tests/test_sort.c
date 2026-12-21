@@ -6,7 +6,7 @@
 #define SORT_COUNT 300
 
 static bool is_sorted(vector_t *v, comparator_t cmp, bool desc){
-    size_t i;
+    int i;
     for(i=0; i+1<vector_size(v); i++){
         if(!desc&&cmp(vector_get(v, i), vector_get(v, i+1))>0)
             return false;
@@ -33,7 +33,7 @@ static int test_comb(void){
 
 static int test_merge(void){
     vector_t *v;
-    size_t i;
+    int i;
     publication_t *cur, *next;
     CHECK(!vector_create(&v));
     CHECK(!sort_merge(v, publication_cmp_year, false));

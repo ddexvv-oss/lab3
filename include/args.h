@@ -11,7 +11,7 @@ typedef enum{
 
 typedef struct Options{
     run_mode_t mode;
-    size_t count;
+    int count;
     char *in;
     char *out;
     bool desc;
