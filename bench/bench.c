@@ -90,8 +90,8 @@ int main(void){
     fprintf(f, "sep=;\nN;instr_us;comb_us;comb_rand_us;comb_err_us;comb_fit_us;merge_us;merge_rand_us;merge_err_us;merge_fit_us\n");
     for(i=0;i<BENCH_SIZES;i++)
         fprintf(f, "%d;%.0f;%.0f;%.0f;%.0f;%.0f;%.0f;%.0f;%.0f;%.0f\n", n[i], instr * US_PER_SEC,
-                comb[i] * US_PER_SEC, comb_err[i] * US_PER_SEC, hypot(comb_err[i], instr) * US_PER_SEC, comb_c * x[i] * US_PER_SEC,
-                merge[i] * US_PER_SEC, merge_err[i] * US_PER_SEC, hypot(merge_err[i], instr) * US_PER_SEC, merge_c * x[i] * US_PER_SEC);
+                                comb[i] * US_PER_SEC, comb_err[i] * US_PER_SEC, sqrt(comb_err[i] * comb_err[i] + instr * instr) * US_PER_SEC, comb_c * x[i] * US_PER_SEC,
+                merge[i] * US_PER_SEC, merge_err[i] * US_PER_SEC, sqrt(merge_err[i] * merge_err[i] + instr * instr) * US_PER_SEC, merge_c * x[i] * US_PER_SEC);
     fclose(f);
     printf("comb:  t = %.2f ns * N*log2(N), max error %.1f%%\n", comb_c * NS_PER_SEC, max_error(x, comb, comb_c));
     printf("merge: t = %.2f ns * N*log2(N), max error %.1f%%\n", merge_c * NS_PER_SEC, max_error(x, merge, merge_c));
